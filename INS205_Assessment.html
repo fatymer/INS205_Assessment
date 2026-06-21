@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- INS205 Assessment -->
+    <title>Sunusi Fatima Muhammad - INS205 Assessment</title>
+
+    <style>
+       
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#fff8f4;
+            color:#333;
+            line-height:1.7;
+            padding:30px;
+        }
+
+        /* Main Heading */
+        h1{
+            text-align:center;
+            color:#0b2d5c;
+            font-size:2rem;
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#f4a582;
+            font-size:1.2rem;
+            margin-bottom:40px;
+        }
+
+        /* Section Styling */
+        section{
+            background:white;
+            border-left:8px solid #0b2d5c;
+            border-right:8px solid #f4a582;
+            border-radius:15px;
+            padding:25px;
+            margin:25px auto;
+            max-width:950px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        h2{
+            color:#0b2d5c;
+            margin-bottom:15px;
+            border-bottom:3px solid #f4a582;
+            display:inline-block;
+            padding-bottom:5px;
+        }
+
+        .info{
+            margin-top:15px;
+        }
+
+        .info p{
+            margin:8px 0;
+        }
+
+        /* Email Button */
+        #send-btn{
+            display:inline-block;
+            margin-top:15px;
+            padding:14px 30px;
+            text-decoration:none;
+            background-color:#0b2d5c;
+            color:#f4a582;
+            font-weight:bold;
+            border-radius:10px;
+            transition:0.3s;
+        }
+
+        #send-btn:hover{
+            transform:translateY(-2px);
+           
+        }
+
+        footer{
+            text-align:center;
+           
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Page Heading -->
+    <h1>Sunusi Fatima Muhammad</h1>
+
+    <p class="subtitle">
+        Personal Profile Web Page
+    </p>
+
+    <!-- About Me Section -->
+    <section>
+        <h2>🎓About Me</h2>
+
+        <div class="info">
+            <p><strong>Full Name:</strong> Sunusi Fatima Muhammad</p>
+            <p><strong>Department:</strong> Computer Science</p>
+            <p><strong>Matriculation Number:</strong> UJ/2025/CP/0317</p>
+            <p><strong>Level:</strong> 200 Level</p>
+            <p><strong>Interests:</strong> Software Development, Graphic Design, Digital Innovation, Programming, Technology and Continuous Learning.</p>
+        </div>
+
+        <p>
+            I am a 200-level Computer Science student at the University of Jos.I have a strong interest in technology, software development, graphic design, and Digital Innovation. I enjoy learning new digital skills and using technology to create useful solutions.
+        </p>
+    </section>
+
+    <!-- About the Page Section -->
+    <section>
+        <h2>📝About This Page</h2>
+
+        <p>
+            This web page was created as part of the INS205 assessment.It demonstrates the use of HTML for structuring content and CSS             for creating an attractive and user-friendly interface.
+        </p>
+
+        <p>
+            The page relates to INS205, a course that introduces students to web technologies and the principles of designing and building a simple, structured, and visually appealing static web page.
+            
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section>
+        <h2>📧Contact Me</h2>
+
+        <p>
+            Click the button below to contact me through my University email address.
+        </p>
+
+        <a href="mailto:2025cp0317@unijos.edu.ng" id="send-btn">
+            Send Email
+        </a>
+    </section>
+
+    <footer>
+        <p>© 2026 Sunusi Fatima Muhammad | University of Jos</p>
+    </footer>
+
+    <script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2025/CP/0317"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;   
+    </script>    
+
+</body>
+</html>
